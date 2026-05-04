@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="delivery_drone">
+
+    <material name="black"> <color rgba="0.1 0.1 0.1 1"/> </material>
+    <material name="silver"> <color rgba="0.7 0.7 0.7 1"/> </material>
+    <material name="white"> <color rgba="1 1 1 1"/> </material>
+
+    <link name="base_link">
+        <visual>
+            <geometry> <cylinder radius="0.2" length="0.1"/> </geometry>
+            <material name="black"/>
+        </visual>
+    </link>
+
+    <xacro:macro name="arm" params="name x y">
+        <joint name="arm_${name}_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="arm_${name}"/>
+            <origin xyz="${x/2} ${y/2} 0"/>
+        </joint>
+        <link name="arm_${name}">
+            <visual>
+                <geometry> <box size="0.4 0.04 0.02"/> </geometry>
+                <origin xyz="${x/4} ${y/4} 0" rpy="0 0 ${atan2(y,x)}"/>
+                <material name="silver"/>
+            </visual>
+        </link>
+    </xacro:macro>
+
+    <xacro:arm name="fr" x="0.3" y="0.3"/>
+    <xacro:arm name="fl" x="0.3" y="-0.3"/>
+    <xacro:arm name="br" x="-0.3" y="0.3"/>
+    <xacro:arm name="bl" x="-0.3" y="-0.3"/>
+
+    <!-- Delivery Pack -->
+    <joint name="box_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="delivery_box"/>
+        <origin xyz="0 0 -0.15"/>
+    </joint>
+    <link name="delivery_box">
+        <visual>
+            <geometry> <box size="0.2 0.2 0.2"/> </geometry>
+            <material name="white"/>
+        </visual>
+    </link>
+</robot>
+
